@@ -9,6 +9,8 @@ The image starts from a Fedora Workstation package base, then applies:
 - Terra
 - COPR `supervillain/i2pd`
 - COPR `rok/cdemu`
+- direct upstream VS Code RPM install
+- a large bundled desktop app/tool set for creative work, capture, games, reading, backup, and development
 - RPM Fusion multimedia steps
 - a conservative GNOME debloat pass
 
@@ -24,6 +26,31 @@ Image-time package and repo changes install:
 - `akmod-vhba`
 - `mozilla-openh264`
 - `gstreamer1-plugin-openh264`
+- `clash-party`
+- `mihomo-party`
+- `code`
+- `Zed`
+- `blender`
+- `gimp`
+- `inkscape`
+- `krita`
+- `obs-studio`
+- `kdenlive`
+- `openshot`
+- `telegram-desktop`
+- `libreoffice`
+- `calibre`
+- `kiwix-desktop`
+- `wine`
+- `scummvm`
+- `keepassxc`
+- `gcc` / `clang` / `cmake` / `meson` / `xmake`
+- `uv`
+- `bun`
+- `deno`
+- `jj` / `jujutsu`
+- `helix`
+- `fastfetch`
 - `vlc`
 - `unrar`
 - `git`
@@ -42,6 +69,14 @@ RPM Fusion multimedia flow applied in `config.sh`:
 - enable `fedora-cisco-openh264`
 - swap `ffmpeg-free` to `ffmpeg`
 - run `dnf update @multimedia --setopt=install_weak_deps=False --exclude=PackageKit-gstreamer-plugin`
+
+Direct upstream installs applied in `config.sh`:
+
+- install RPM Fusion release RPMs by URL
+- install `code` from the official VS Code RPM URL
+- install Clash Party and Mihomo Party RPMs by GitHub release URL
+- install `bun`, `deno`, and `jj` into `/opt` from upstream release archives
+- install stable Zed from the upstream Linux tarball stream into `/opt/zed.app`
 
 Deliberately not included:
 
@@ -67,7 +102,7 @@ This repo now builds with KIWI NG, not the retired Fedora kickstart flow.
 
 Minimum host requirement:
 
-- `kiwi` available in `PATH`
+- `kiwi-ng` available in `PATH`
 
 On Fedora, that usually means:
 
@@ -75,7 +110,7 @@ On Fedora, that usually means:
 sudo dnf install kiwi-cli
 ```
 
-If your host split Kiwi helpers into extra subpackages, install those as well. The build script only hard-requires a working `kiwi` CLI.
+If your host split Kiwi helpers into extra subpackages, install those as well. The build script only hard-requires a working `kiwi-ng` CLI.
 
 ## Build
 
@@ -88,8 +123,8 @@ Run:
 Common overrides:
 
 ```bash
-RELEASEVER=42 \
-ISO_NAME=fedorafused-42-x86_64.iso \
+RELEASEVER=43 \
+ISO_NAME=fedorafused-43-x86_64.iso \
 ./scripts/build-liveiso.sh
 ```
 

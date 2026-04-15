@@ -3,8 +3,13 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-releasever="${RELEASEVER:-42}"
+releasever="${RELEASEVER:-43}"
 arch="${ARCH:-$(uname -m)}"
+clash_party_version="${CLASH_PARTY_VERSION:-1.9.4}"
+zed_version="${ZED_VERSION:-latest}"
+bun_version="${BUN_VERSION:-bun-v1.3.12}"
+deno_version="${DENO_VERSION:-v2.7.12}"
+jj_version="${JJ_VERSION:-0.40.0}"
 host_arch="$(uname -m)"
 project="${PROJECT:-FedoraFused}"
 volid="${VOLID:-FEDORAFUSED-${releasever}}"
@@ -35,7 +40,7 @@ if [[ "${arch}" != "${host_arch}" ]]; then
   exit 1
 fi
 
-require_command kiwi
+require_command kiwi-ng
 require_file "${description_src}/config.xml"
 require_file "${description_src}/config.sh"
 
@@ -46,6 +51,11 @@ cp -a "${description_src}/." "${description_dir}/"
 sed -i \
   -e "s/@RELEASEVER@/${releasever}/g" \
   -e "s/@BASEARCH@/${arch}/g" \
+  -e "s/@CLASH_PARTY_VERSION@/${clash_party_version}/g" \
+  -e "s/@ZED_VERSION@/${zed_version}/g" \
+  -e "s/@BUN_VERSION@/${bun_version}/g" \
+  -e "s/@DENO_VERSION@/${deno_version}/g" \
+  -e "s/@JJ_VERSION@/${jj_version}/g" \
   "${description_dir}/config.xml" "${description_dir}/config.sh"
 
 kiwi-ng image info \
@@ -54,7 +64,7 @@ kiwi-ng image info \
 
 if [[ "${EUID}" -ne 0 ]]; then
   exec sudo -n \
-    --preserve-env=RELEASEVER,ARCH,PROJECT,VOLID,ISO_NAME,WORKDIR,RESULTDIR,TMPDIR,DESCRIPTION_SRC \
+    --preserve-env=RELEASEVER,ARCH,PROJECT,VOLID,ISO_NAME,WORKDIR,RESULTDIR,TMPDIR,DESCRIPTION_SRC,CLASH_PARTY_VERSION,ZED_VERSION,BUN_VERSION,DENO_VERSION,JJ_VERSION \
     "$0" "$@" || {
       printf 'This build requires root. Re-run with sudo or as root.\n' >&2
       exit 1
