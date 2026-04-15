@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<image schemaversion="8.0" name="fedorafused">
+    <description type="system">
+        <author>FedoraFused</author>
+        <contact>local-build</contact>
+        <specification>Fedora Workstation live ISO remixed with RPM Fusion, Terra, i2pd, CDEmu, and conservative GNOME debloat.</specification>
+    </description>
+
+    <preferences>
+        <keytable>us</keytable>
+        <locale>en_US</locale>
+        <packagemanager>dnf5</packagemanager>
+        <release-version>@RELEASEVER@</release-version>
+        <rpm-check-signatures>false</rpm-check-signatures>
+        <timezone>UTC</timezone>
+        <type image="iso" flags="overlay" firmware="uefi" primary="true"/>
+        <version>@RELEASEVER@.0.0</version>
+    </preferences>
+
+    <repository type="rpm-md" alias="fedora" sourcetype="baseurl" package_gpgcheck="false">
+        <source path="https://download.fedoraproject.org/pub/fedora/linux/releases/@RELEASEVER@/Everything/@BASEARCH@/os/"/>
+    </repository>
+
+    <repository type="rpm-md" alias="updates" sourcetype="baseurl" package_gpgcheck="false">
+        <source path="https://download.fedoraproject.org/pub/fedora/linux/updates/@RELEASEVER@/Everything/@BASEARCH@/"/>
+    </repository>
+
+    <packages type="bootstrap">
+        <package name="bash"/>
+        <package name="ca-certificates"/>
+        <package name="coreutils"/>
+        <package name="dnf5"/>
+        <package name="fedora-release-workstation"/>
+        <package name="filesystem"/>
+        <package name="glibc-minimal-langpack"/>
+        <package name="setup"/>
+        <package name="shadow-utils"/>
+        <package name="util-linux"/>
+    </packages>
+
+    <packages type="image" patternType="plusRecommended">
+        <namedCollection name="workstation-product-environment"/>
+        <package name="fedora-release-workstation"/>
+        <package name="kernel"/>
+        <package name="dracut-kiwi-live"/>
+        <package name="dnf5-plugins"/>
+        <package name="livesys-scripts"/>
+        <package name="grub2-efi-x64"/>
+        <package name="grub2-pc"/>
+        <package name="shim-x64"/>
+    </packages>
+</image>
