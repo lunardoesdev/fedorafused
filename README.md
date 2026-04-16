@@ -147,3 +147,6 @@ The main tuning points are:
 1. Edit the Fedora base and image packages in `kiwi/fedorafused/config.xml`.
 2. Edit repo enablement, multimedia steps, and debloat logic in `kiwi/fedorafused/config.sh`.
 3. Change `RELEASEVER` or `ISO_NAME` when calling the build script.
+
+## donate
+you can donate me at https://lunardoesdev.github.io/donate/
